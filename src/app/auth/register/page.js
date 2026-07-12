@@ -103,6 +103,9 @@ export default function RegisterPage() {
 
       await createUserProfile(userCredential.user);
 
+      // Wait a moment for auth state to update
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
       router.push("/profile/complete");
     } catch (error) {
       console.error("Account creation error:", error.code, error.message);
