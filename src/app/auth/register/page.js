@@ -3,7 +3,8 @@ import { useState, useEffect } from "react";
 import {
   createUserWithEmailAndPassword,
   updateProfile,
-  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
 } from "firebase/auth";
 import { auth, googleProvider } from "@/lib/firebase";
 import { useAuth } from "@/context/AuthContext";
@@ -32,7 +33,30 @@ export default function RegisterPage() {
     if (user) {
       router.push("/");
     }
+
+    // Handle Google redirect result
+    handleRedirectResult();
   }, [user, router]);
+
+  const handleRedirectResult = async () => {
+    try {
+      const result = await getRedirectResult(auth);
+      if (result) {
+        const user = result.user;
+        
+        // Create user profile in our database
+        try {
+          await createUserProfile(user);
+        } catch (profileError) {
+          console.log("User profile creation response:", profileError);
+        }
+
+        router.push("/profile/complete");
+      }
+    } catch (error) {
+      console.error("Redirect result error:", error);
+    }
+  };
 
   const handleChange = (e) => {
     setFormData((prev) => ({
@@ -90,32 +114,10 @@ export default function RegisterPage() {
     setError("");
 
     try {
-      const result = await signInWithPopup(auth, googleProvider);
-      const user = result.user;
-
-      // Create user profile in our database
-      try {
-        await createUserProfile(user);
-      } catch (profileError) {
-        // User might already exist in database, which is fine for sign up
-        console.log("User profile creation response:", profileError);
-      }
-
-      router.push("/profile/complete");
+      await signInWithRedirect(auth, googleProvider);
     } catch (error) {
-      if (error.code === "auth/popup-closed-by-user") {
-        // User closed the popup, don't show error
-        setLoading(false);
-        return;
-      } else if (error.code === "auth/cancelled-popup-request") {
-        // Multiple popup requests, ignore
-        setLoading(false);
-        return;
-      } else {
-        setError("Failed to create account with Google. Please try again.");
-        console.error("Google sign-up error:", error);
-      }
-    } finally {
+      setError("Failed to create account with Google. Please try again.");
+      console.error("Google sign-up error:", error);
       setLoading(false);
     }
   };

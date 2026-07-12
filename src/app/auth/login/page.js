@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+import { signInWithEmailAndPassword, signInWithRedirect, getRedirectResult } from "firebase/auth";
 import { auth, googleProvider } from "@/lib/firebase";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
@@ -24,7 +24,42 @@ export default function LoginPage() {
     if (user) {
       router.push("/");
     }
+
+    // Handle Google redirect result
+    handleRedirectResult();
   }, [user, router]);
+
+  const handleRedirectResult = async () => {
+    try {
+      const result = await getRedirectResult(auth);
+      if (result) {
+        const user = result.user;
+        
+        // Create/update user profile
+        try {
+          await fetch("/api/users", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              firebaseUid: user.uid,
+              email: user.email,
+              name: user.displayName || "",
+              bio: user.bio || "",
+            }),
+          });
+        } catch (profileError) {
+          console.log("User profile creation/update response:", profileError);
+        }
+
+        // Check profile completion and redirect
+        await checkUserProfileAndRedirect(user);
+      }
+    } catch (error) {
+      console.error("Redirect result error:", error);
+    }
+  };
 
   const checkUserProfileAndRedirect = async (firebaseUser) => {
     try {
@@ -91,41 +126,11 @@ export default function LoginPage() {
     setError("");
 
     try {
-      const result = await signInWithPopup(auth, googleProvider);
-      const user = result.user;
-
-      // For Google sign-in, try to create/update user profile first
-      try {
-        await fetch("/api/users", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            firebaseUid: user.uid,
-            email: user.email,
-            name: user.displayName || "",
-            bio: user.bio || "",
-          }),
-        });
-      } catch (profileError) {
-        console.log("User profile creation/update response:", profileError);
-      }
-
-      // Check profile completion and redirect accordingly
-      await checkUserProfileAndRedirect(user);
+      await signInWithRedirect(auth, googleProvider);
     } catch (error) {
-      if (error.code === "auth/popup-closed-by-user") {
-        setLoading(false);
-        return;
-      } else if (error.code === "auth/cancelled-popup-request") {
-        setLoading(false);
-        return;
-      } else {
-        setError("Failed to sign in with Google. Please try again.");
-        console.error("Google sign-in error:", error);
-        setLoading(false);
-      }
+      setError("Failed to sign in with Google. Please try again.");
+      console.error("Google sign-in error:", error);
+      setLoading(false);
     }
   };
 
