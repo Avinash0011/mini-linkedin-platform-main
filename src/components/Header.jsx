@@ -181,21 +181,6 @@ export function Header() {
 
   const navItems = [
     { icon: Home, label: "Home", href: "/", active: true },
-    { icon: Users, label: "My Network", href: "/network" },
-    { icon: Briefcase, label: "Jobs", href: "/jobs" },
-    {
-      icon: MessageSquare,
-      label: "Messaging",
-      href: "/messages",
-      count: messageCount,
-    },
-    {
-      icon: Bell,
-      label: "Notifications",
-      href: "/notifications",
-      count: notificationCount,
-      hasBlinking: true,
-    },
   ];
 
   return (

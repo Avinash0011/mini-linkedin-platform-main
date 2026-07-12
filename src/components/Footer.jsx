@@ -26,40 +26,6 @@ export function Footer() {
       title: "Platform",
       links: [
         { name: "Home", href: "/" },
-        { name: "About Us", href: "/about" },
-        { name: "Features", href: "/features" },
-        { name: "Pricing", href: "/pricing" },
-        { name: "Contact", href: "/contact" },
-      ],
-    },
-    {
-      title: "Community",
-      links: [
-        { name: "Network", href: "/network" },
-        { name: "Groups", href: "/groups" },
-        { name: "Events", href: "/events" },
-        { name: "Jobs", href: "/jobs" },
-        { name: "Learning", href: "/learning" },
-      ],
-    },
-    {
-      title: "Resources",
-      links: [
-        { name: "Help Center", href: "/help" },
-        { name: "Blog", href: "/blog" },
-        { name: "API Docs", href: "/api" },
-        { name: "Developer", href: "/developer" },
-        { name: "Partners", href: "/partners" },
-      ],
-    },
-    {
-      title: "Legal",
-      links: [
-        { name: "Privacy Policy", href: "/privacy" },
-        { name: "Terms of Service", href: "/terms" },
-        { name: "Cookie Policy", href: "/cookies" },
-        { name: "Security", href: "/security" },
-        { name: "Accessibility", href: "/accessibility" },
       ],
     },
   ];
