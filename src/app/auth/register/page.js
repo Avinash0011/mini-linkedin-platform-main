@@ -89,11 +89,13 @@ export default function RegisterPage() {
     setError("");
 
     try {
+      console.log("Attempting to create user with email:", formData.email);
       const userCredential = await createUserWithEmailAndPassword(
         auth,
         formData.email,
         formData.password
       );
+      console.log("User created successfully:", userCredential.user.uid);
 
       await updateProfile(userCredential.user, {
         displayName: formData.name,
@@ -103,6 +105,7 @@ export default function RegisterPage() {
 
       router.push("/profile/complete");
     } catch (error) {
+      console.error("Account creation error:", error.code, error.message);
       setError(error.message);
     } finally {
       setLoading(false);
