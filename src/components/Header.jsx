@@ -217,8 +217,10 @@ export function Header() {
                 </div>
                 <input
                   type="text"
+                  name="search"
                   placeholder="Search for people, jobs, companies..."
                   value={searchQuery}
+                  autoComplete="off"
                   onChange={handleSearchInputChange}
                   onFocus={handleSearchFocus}
                   className="block w-full pl-12 pr-12 py-3 bg-gray-50 border-0 rounded-full text-sm placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all duration-200 shadow-sm hover:shadow-md focus:shadow-lg text-black"

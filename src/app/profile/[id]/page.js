@@ -204,6 +204,7 @@ export default function ProfilePage() {
                     )}
                     <input
                       type="file"
+                      name="profilePicture"
                       accept="image/*"
                       onChange={handleImageUpload}
                       className="hidden"

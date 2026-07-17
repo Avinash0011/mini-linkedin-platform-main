@@ -125,8 +125,10 @@ function SearchPageContent() {
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
                 <Input
                   type="text"
+                  name="search"
                   placeholder="Search for people, posts, companies..."
                   value={searchQuery}
+                  autoComplete="off"
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-10 pr-4 py-3 text-base rounded-full border-gray-300 focus:border-blue-500 focus:ring-blue-500"
                 />

@@ -238,6 +238,7 @@ export default function ProfileCompletionPage() {
                   <div>
                     <input
                       type="file"
+                      name="profilePicture"
                       accept="image/*"
                       onChange={handleImageUpload}
                       className="hidden"
