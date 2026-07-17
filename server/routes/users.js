@@ -89,32 +89,58 @@ router.post("/", async (req, res) => {
     const { firebaseUid, email, name, bio, headline, profilePicture } =
       req.body;
 
+    console.log("User creation request:", { firebaseUid, email, name });
+
     let user = await User.findOne({ firebaseUid });
 
     if (user) {
       // Update existing user
       user.name = name || user.name;
+      user.email = email || user.email;
       user.bio = bio !== undefined ? bio : user.bio;
       user.headline = headline !== undefined ? headline : user.headline;
       user.profilePicture =
         profilePicture !== undefined ? profilePicture : user.profilePicture;
 
       await user.save();
+      console.log("User updated successfully:", user.firebaseUid);
     } else {
-      // Create new user
-      user = new User({
-        firebaseUid,
-        email,
-        name: name || "",
-        bio: bio || "",
-        headline: headline || "",
-        profilePicture: profilePicture || "",
-      });
-      await user.save();
+      // Check if user exists by email (for migration purposes)
+      const existingByEmail = await User.findOne({ email });
+      if (existingByEmail) {
+        // Update existing user with new firebaseUid
+        existingByEmail.firebaseUid = firebaseUid;
+        existingByEmail.name = name || existingByEmail.name;
+        existingByEmail.bio = bio !== undefined ? bio : existingByEmail.bio;
+        existingByEmail.headline = headline !== undefined ? headline : existingByEmail.headline;
+        existingByEmail.profilePicture =
+          profilePicture !== undefined ? profilePicture : existingByEmail.profilePicture;
+        
+        await existingByEmail.save();
+        user = existingByEmail;
+        console.log("User updated by email with new firebaseUid:", user.firebaseUid);
+      } else {
+        // Create new user
+        user = new User({
+          firebaseUid,
+          email,
+          name: name || "",
+          bio: bio || "",
+          headline: headline || "",
+          profilePicture: profilePicture || "",
+        });
+        await user.save();
+        console.log("User created successfully:", user.firebaseUid);
+      }
     }
 
     res.status(201).json(user);
   } catch (error) {
+    console.error("User creation error:", error);
+    if (error.code === 11000) {
+      // Duplicate key error
+      return res.status(400).json({ message: "User already exists" });
+    }
     res.status(400).json({ message: error.message });
   }
 });
