@@ -30,13 +30,9 @@ export default function RegisterPage() {
   const router = useRouter();
 
   useEffect(() => {
-    if (user) {
-      router.push("/");
-    }
-
     // Handle Google redirect result
     handleRedirectResult();
-  }, [user, router]);
+  }, [router]);
 
   const handleRedirectResult = async () => {
     try {
@@ -103,9 +99,10 @@ export default function RegisterPage() {
 
       await createUserProfile(userCredential.user);
 
-      // Wait a moment for auth state to update
-      await new Promise(resolve => setTimeout(resolve, 500));
+      // Wait longer for auth state to update
+      await new Promise(resolve => setTimeout(resolve, 2000));
       
+      console.log("Redirecting to profile completion...");
       router.push("/profile/complete");
     } catch (error) {
       console.error("Account creation error:", error.code, error.message);
