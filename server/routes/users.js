@@ -76,7 +76,18 @@ router.get("/:firebaseUid", async (req, res) => {
     const user = await User.findOne({ firebaseUid: req.params.firebaseUid });
     if (!user) {
       console.log("User not found in database:", req.params.firebaseUid);
-      return res.status(404).json({ message: "User not found" });
+      // Return a minimal user object to prevent 404 errors
+      // The frontend should handle this case and create the full profile
+      return res.status(200).json({
+        firebaseUid: req.params.firebaseUid,
+        email: "",
+        name: "",
+        bio: "",
+        headline: "",
+        profilePicture: "",
+        isProfileComplete: false,
+        _temp: true // Flag to indicate this is a temporary user
+      });
     }
 
     console.log("User found:", user.firebaseUid);
