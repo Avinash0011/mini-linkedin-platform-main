@@ -164,6 +164,7 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   required
                   placeholder="Enter your full name"
+                  autoComplete="name"
                 />
               </div>
               <div>
@@ -181,6 +182,7 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   required
                   placeholder="Enter your email"
+                  autoComplete="email"
                 />
               </div>
               <div>
@@ -200,6 +202,7 @@ export default function RegisterPage() {
                     required
                     placeholder="Enter your password"
                     className="pr-10"
+                    autoComplete="new-password"
                   />
                   <button
                     type="button"

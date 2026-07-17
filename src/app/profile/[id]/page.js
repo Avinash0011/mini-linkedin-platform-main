@@ -244,6 +244,7 @@ export default function ProfilePage() {
                       <div className="space-y-4">
                         <div>
                           <Input
+                            name="name"
                             value={editData.name}
                             onChange={(e) =>
                               setEditData((prev) => ({
@@ -253,10 +254,12 @@ export default function ProfilePage() {
                             }
                             placeholder="Full Name"
                             className="text-2xl font-bold border-0 border-b-2 border-gray-200 rounded-none px-0 focus:border-blue-600"
+                            autoComplete="name"
                           />
                         </div>
                         <div>
                           <Input
+                            name="headline"
                             value={editData.headline}
                             onChange={(e) =>
                               setEditData((prev) => ({
@@ -266,6 +269,7 @@ export default function ProfilePage() {
                             }
                             placeholder="Professional Headline"
                             className="text-lg border-0 border-b-2 border-gray-200 rounded-none px-0 focus:border-blue-600"
+                            autoComplete="organization-title"
                           />
                         </div>
                       </div>
@@ -347,6 +351,7 @@ export default function ProfilePage() {
             </div>
             {editing ? (
               <Textarea
+                name="bio"
                 value={editData.bio}
                 onChange={(e) =>
                   setEditData((prev) => ({ ...prev, bio: e.target.value }))
@@ -354,6 +359,7 @@ export default function ProfilePage() {
                 placeholder="Write about yourself, your career journey, interests, or anything you'd like others to know..."
                 rows={6}
                 className="w-full border-gray-300 focus:border-blue-600 focus:ring-blue-600"
+                autoComplete="off"
               />
             ) : (
               <div className="text-gray-700 leading-relaxed">

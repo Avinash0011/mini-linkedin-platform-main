@@ -780,11 +780,13 @@ export function PostCard({
                   <div className="flex-1 relative">
                     <div className="flex items-center bg-gray-100 rounded-full px-4 py-2 focus-within:bg-white focus-within:ring-0 focus-within:border-transparent transition-all">
                       <Input
+                        name="comment"
                         value={newComment}
                         onChange={(e) => setNewComment(e.target.value)}
                         placeholder="Write a comment..."
                         className="flex-1 bg-transparent border-none outline-none ring-0 focus:ring-0 focus:border-none shadow-none px-0"
                         disabled={loadingComment}
+                        autoComplete="off"
                       />
                       {newComment.trim() && (
                         <Button

@@ -292,11 +292,13 @@ export function CreatePost({ onPostCreated }) {
             {/* Modal Content */}
             <div className="p-4 max-h-96 overflow-y-auto">
               <Textarea
+                name="post-content"
                 placeholder="What do you want to talk about?"
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 className="border-none resize-none focus:ring-0 p-0 text-lg placeholder-gray-500 min-h-[120px] active:ring-0 text-black"
                 rows={5}
+                autoComplete="off"
               />
 
               {/* Selected Media Preview */}

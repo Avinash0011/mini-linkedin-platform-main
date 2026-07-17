@@ -271,6 +271,7 @@ export default function ProfileCompletionPage() {
                   onChange={handleChange}
                   required
                   placeholder="Enter your full name"
+                  autoComplete="name"
                 />
               </div>
 
@@ -291,6 +292,7 @@ export default function ProfileCompletionPage() {
                   required
                   placeholder="e.g., Software Engineer at Google"
                   maxLength={120}
+                  autoComplete="organization-title"
                 />
                 <p className="text-xs text-gray-500 mt-1">
                   {formData.headline.length}/120 characters
@@ -314,6 +316,7 @@ export default function ProfileCompletionPage() {
                   placeholder="Tell us about your professional background, skills, and interests..."
                   rows={5}
                   maxLength={500}
+                  autoComplete="off"
                 />
                 <p className="text-xs text-gray-500 mt-1">
                   {formData.bio.length}/500 characters
