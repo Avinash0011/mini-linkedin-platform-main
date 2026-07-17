@@ -72,13 +72,17 @@ router.get("/debug/all", async (req, res) => {
 // Get user profile
 router.get("/:firebaseUid", async (req, res) => {
   try {
+    console.log("GET user request for firebaseUid:", req.params.firebaseUid);
     const user = await User.findOne({ firebaseUid: req.params.firebaseUid });
     if (!user) {
+      console.log("User not found in database:", req.params.firebaseUid);
       return res.status(404).json({ message: "User not found" });
     }
 
+    console.log("User found:", user.firebaseUid);
     res.json(user);
   } catch (error) {
+    console.error("Error fetching user:", error);
     res.status(500).json({ message: error.message });
   }
 });
